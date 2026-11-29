@@ -34,11 +34,7 @@ El modelo de voz (~350 MB) se descarga solo desde GitHub a `~/.cache/kokoro` la 
 
 0. **Leer `aprendizajes.md`** (si existe): ahí la revisión semanal anota qué funcionó en el canal y en canales parecidos. Aplicar esas conclusiones al elegir el tema, el gancho y el guion.
 
-1. **Preparar el entorno**
-   ```bash
-   pip install piper-tts --break-system-packages -q
-   ```
-   La voz (piper `es-carlfm-x-low`) se descarga sola desde GitHub la primera vez. Se procesa con `VOICE_FX` de `engine.py` (tono parecido al audio de referencia del usuario, volumen alto, eco ligero). No cambiar este efecto salvo que el usuario lo pida.
+1. **Preparar el entorno** (ver "FORMATO ACTUAL" arriba: motor 3D + voz Kokoro `em_alex`). La voz piper `es-carlfm-x-low` de `engine.py` solo se usa si el 3D falla. No cambiar la voz salvo que el usuario lo pida.
 
 2. **Elegir el tema.** Rotar entre las cuatro categorías, en este orden según la última línea de `temas_hechos.txt`:
    `¿Qué pasaría si...?` → `Datos curiosos` → `Misterios y terror` → `Historia oscura` → (vuelve a empezar).
@@ -47,7 +43,7 @@ El modelo de voz (~350 MB) se descarga solo desde GitHub a `~/.cache/kokoro` la 
 3. **Investigar y verificar** con WebSearch los datos que se van a decir. Nada inventado. Las leyendas, teorías y casos sin resolver se presentan como tales ("se dice que", "según la leyenda", "una teoría dice"), y si existe una explicación oficial o científica, se dice al final. Nada de salud ni política presentado de forma engañosa.
 
 4. **Escribir el guion** en `guiones/AAAA-MM-DD-slug.json` (copiar la estructura de `guiones/2026-11-24-paso-dyatlov.json`):
-   - **Duración objetivo: 1:30** (80 a 95 segundos). Unas 11 a 13 escenas y 220 a 250 palabras de narración. Después de renderizar, si dura más de 100 s o menos de 75 s, ajustar el guion y volver a renderizar.
+   - **Duración: la de "FORMATO ACTUAL" (2:00-2:10, 17-19 escenas, ~300-330 palabras).** (La antigua regla de 1:30 era del motor 2D y ya no aplica.) Seguir las "Reglas de retención" de abajo.
    - **Personajes stickman en TODAS las escenas** (`"stickman": [{...}]`, uno o dos por escena). Campos: `action` (`idle`, `talk`, `walk`, `run`, `run_away`, `scared`, `shiver`, `point`, `think`, `cheer`, `shrug`, `look`, `dizzy`, `sad`, `sneak`, `wave`), `face` opcional (`neutral`, `happy`, `fear`, `surprised`, `sad`, `cold`, `thinking`, `angry`, `dizzy`), `x` (0 a 1, posición horizontal; con dos personajes usar 0.35 y 0.65), `facing` (`right`/`left`), `color` (`white`, `yellow`, `red`, `blue`, `green`), `prop` (emoji que sostiene en la mano, ej. "🔦"), `say` (globo de diálogo corto, máx. 3 palabras, sin "¡" y "?" juntos), `phase` (desfase de animación si hay dos), `size` (por defecto 1.2). La acción debe ilustrar lo que dice la narración.
    - En la escena de cierre poner el stickman con `"x": 0.22, "size": 0.8` (por ejemplo `wave`) para no tapar el globo de comentarios.
    - Para que no se vea vacío: el motor agrega solo decoración en el suelo según el fondo, partículas (nieve, polvo, lluvia), barra de progreso y la marca "VIDA INTERESANTE". Se puede cambiar con `decor` (lista de 2 a 4 emojis) y `weather` (`snow`, `rain`, `dust`, `none`).
@@ -58,7 +54,7 @@ El modelo de voz (~350 MB) se descarga solo desde GitHub a `~/.cache/kokoro` la 
    - `mood`: `dark` para misterio/terror/historia oscura (música grave con latidos, viñeta y grano), `bright` para ciencia y datos curiosos.
    - `youtube`: `title` (máx. 100 caracteres, con emoji y `#shorts`), `description` (resumen, fuentes y hashtags), `tags`.
 
-5. **Revisar antes de renderizar:** `python3 engine.py --preview guiones/X.json /tmp/prev` y mirar `/tmp/prev/preview.jpg` (textos que no se salgan, emojis visibles).
+5. **Revisar antes de renderizar:** `python3 3d/engine3d.py --preview guiones/X.json /tmp/prev` y mirar `/tmp/prev/preview3d.jpg` (textos que no se salgan, personajes y utilería dentro de cuadro).
 
 6. **Renderizar** con el motor 3D (ver arriba). Solo si falla, usar `python3 engine.py guiones/X.json videos/X.mp4` (2D). Debe pesar menos de 100 MB.
 
@@ -75,3 +71,28 @@ El modelo de voz (~350 MB) se descarga solo desde GitHub a `~/.cache/kokoro` la 
 ## Notas
 - TikTok: el conector no permite subir videos, solo gestionar comentarios. El usuario los sube a mano.
 - Si una descarga, el push o la subida fallan, no reintentar en bucle: avisar al usuario qué falló.
+
+
+## ⭐ Reglas de retención y temas (revisión semanal del 29-11-2026; ver `aprendizajes.md`)
+
+**Prioridad de temas** (por suscriptores ganados y retención real):
+1. "¿Qué pasaría si...?" de la Tierra/espacio con una consecuencia física fuerte (Tierra deja de girar = +7 suscriptores, el mejor; Tierra 5 s = 98 % visto). Siguientes: si el Sol se apagara 1 minuto, si cayeras por un túnel que atraviesa la Tierra, si la Tierra fuera plana de verdad, si un asteroide como el de los dinosaurios cayera hoy, si los océanos se secaran, si la Tierra tuviera anillos como Saturno.
+2. Misterios en serie con detalles concretos e inquietantes (Diátlov 1 = 79 % visto, 3 compartidos). **Pendiente: Diátlov PARTE 3** con lo que pidieron en los comentarios (la piel naranja, los ojos y la lengua que faltaban, la radiactividad en la ropa, y por qué mucha gente no cree la explicación oficial; terminar con la explicación científica de 2021).
+3. "¿Qué pasaría si...?" del cuerpo humano (si no durmieras, si dejaras de comer azúcar... sin consejos de salud engañosos).
+- **Evitar:** historia antigua poco conocida sin gancho visual (baile de 1518: 9 vistas) y temas abstractos (sueños: 29 vistas).
+
+**Gancho (escena 1, primeros 2 segundos):**
+- Empezar por la consecuencia más impactante, en segunda persona y con un número: "En solo 5 segundos, todo lo que no está atornillado saldría volando a mil seiscientos kilómetros por hora." Nada de saludos ni de "hoy te voy a contar".
+- En una Parte 2/3, **no empezar con un resumen** ("En la primera parte te conté..."): empezar con el detalle más raro y meter el contexto en una frase corta en la escena 2. (Diátlov P2 empezó con resumen y bajó a 56 % visto.)
+- El `title` de la escena 1 debe decir lo mismo que la frase hablada, con el número en amarillo.
+
+**Ritmo (para que un video de 2:00 no pierda a la mitad):**
+- Cada escena dura 5-8 s y cambia algo en pantalla (cámara, escenario, utilería o acción del stickman); no repetir la misma cámara dos escenas seguidas.
+- Cada 20-25 s una "recompensa" o re-gancho: un `big` con número, un `shake_at`, o una frase tipo "pero lo peor viene ahora" / "y aquí es donde todo se vuelve extraño".
+- Guardar el dato más fuerte para el último tercio y anunciarlo al principio ("y el último detalle es el más extraño").
+- Cierre corto (máx. 6 s): una pregunta con dos opciones ("¿Avalancha o algo más?") y la frase final debe enlazar con la primera para que el video haga loop.
+
+**Títulos y descripciones:**
+- Fórmula que funcionó: "¿Qué pasaría si [algo enorme] [condición concreta]? 🌍⏸️" (números y condiciones concretas: "por solo 5 segundos"). Para misterios: "[Caso] PARTE N: [promesa concreta] 😨".
+- Máx. 3-4 hashtags y que tengan que ver con el tema (#shorts + 2-3 del tema). No poner #espacio o #quepasariasi en un video de misterio.
+- Público principal: México, Perú, Argentina, Colombia, Chile, España, EE. UU. Español neutro, sin modismos de un solo país.
