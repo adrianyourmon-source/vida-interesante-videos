@@ -96,3 +96,10 @@ El modelo de voz (~350 MB) se descarga solo desde GitHub a `~/.cache/kokoro` la 
 - Fórmula que funcionó: "¿Qué pasaría si [algo enorme] [condición concreta]? 🌍⏸️" (números y condiciones concretas: "por solo 5 segundos"). Para misterios: "[Caso] PARTE N: [promesa concreta] 😨".
 - Máx. 3-4 hashtags y que tengan que ver con el tema (#shorts + 2-3 del tema). No poner #espacio o #quepasariasi en un video de misterio.
 - Público principal: México, Perú, Argentina, Colombia, Chile, España, EE. UU. Español neutro, sin modismos de un solo país.
+
+## ⭐ Ajustes de la revisión del 06-12-2026 (ver `aprendizajes.md`)
+- **Meta de retención según duración:** un Short de 60 s o más necesita ~70-80 % visto para que el feed lo siga empujando; los nuestros de 2:00 se quedan en ~56 %. Mientras no suba de ahí, cada escena tiene que ganarse su lugar: si una escena solo repite o da contexto, se corta. Mejor 1:40 con todo fuerte que 2:10 con relleno.
+- **Estructura "gancho → recompensas → revelación":** escena 1 con la consecuencia/detalle más fuerte; luego un dato o imagen nueva cada 5-7 s (numerados en `chip`: 1, 2, 3...); la revelación prometida en el último tercio; cierre de máx. 6 s que enlace con la primera frase (loop).
+- **Prueba la "pregunta abierta" en los primeros 2 s:** además del número, plantear algo que solo se resuelve al final ("pero nadie esperaba lo que pasaría en el minuto 3").
+- **Títulos:** que se entiendan también como búsqueda (YouTube ya da ~2 % de vistas por búsqueda): incluir el nombre del caso o la pregunta completa ("¿Qué pasaría si el Sol se apagara?"), no solo frases misteriosas.
+- **Publicar con constancia:** el canal siguió sumando vistas sin videos nuevos, pero sin publicaciones el crecimiento se frena; 1 video al día (o 3-4 por semana como mínimo) con el formato de arriba.

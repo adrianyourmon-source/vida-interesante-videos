@@ -33,3 +33,23 @@
 **Cambios aplicados:** en INSTRUCCIONES.md se agregó "Reglas de retención y temas" (prioridades, gancho con número en segunda persona, no resumir en las Partes 2/3, re-gancho cada 20-25 s, cierre corto con loop, fórmula de títulos, máx. 3-4 hashtags del tema) y se corrigieron reglas viejas que contradecían el formato 3D (duración 1:30, voz piper, vista previa 2D). El motor 3D y la voz no se tocaron.
 **Próximos temas:** 1) Diátlov PARTE 3; 2) ¿Qué pasaría si el Sol se apagara por 1 minuto?; 3) ¿Qué pasaría si cayeras por un túnel que atraviesa la Tierra?; 4) ¿Qué pasaría si la Tierra tuviera anillos como Saturno?
 **Propuesta pendiente de decisión del usuario:** probar una versión de ~60 s de un tema "¿qué pasaría si?" para comparar con los de 2:00.
+
+## 2026-12-06 — Revisión semanal (automática)
+**Datos:** la cuota diaria de la API de YouTube en Windsor.ai estaba agotada, así que NO se pudieron leer las métricas por video ni los comentarios. Sí se leyeron los totales del canal (últimos 30 días):
+- ~12.400 vistas (la semana pasada ~7.300): **+5.000 vistas en una semana sin subir videos nuevos** (los últimos en el repo son del 26-11). Los videos viejos siguen recibiendo tráfico del feed.
+- Tráfico: feed de Shorts 12.016 (97 %), búsqueda 260 (2 %), canal 52, otras páginas 46.
+- Países: Perú 3.566 (ahora el primero), México 3.073, Argentina 840, Colombia 618, España 560, Chile 534, Ecuador 485, EE. UU. 381, Bolivia 337, Venezuela 277.
+- TikTok (Windsor): 0 videos en los últimos 30 días (nada subido o el conector no los devuelve).
+- La tarea programada "Video Vida Interesante" (este repo) está desactivada desde el 27-11; hay otra tarea "2 Shorts diarios" que trabaja en otro repo (shorts-auto), fuera del alcance de esta revisión.
+
+**Investigación (fuentes):** OutlierKit "How the YouTube Shorts Algorithm Works in 2026, in YouTube's Words" (la señal clave es visto vs. deslizado: el Short se prueba con un grupo pequeño y se amplía si no lo deslizan); Toptal "YouTube Shorts length" (los Shorts que mejor rinden suelen durar 25-35 s; con 60 s o más se necesita ~80-90 % de retención; los de 2-3 min están "poco probados"); virvid.ai "Viral Shorts structures 2026" (gancho en 2 s = +19 % retención; ganchos de revelación/teaser +41 % tiempo visto; un dato cada 5-7 s; cambio visual cada 2-3 s).
+
+**Conclusiones:**
+1. Nuestros 2:00 retienen ~56 %, lejos del ~80 % que piden los Shorts largos: el formato de 2:00 solo funciona si se recorta el relleno. Se mantiene 2:00 como objetivo (decisión del usuario), pero con permiso para quedar en ~1:40 si el tema no da para más.
+2. Perú y México son el 54 % del público; Ecuador, Bolivia y Venezuela crecen. Español neutro sigue siendo lo correcto.
+3. La búsqueda empieza a aportar: títulos que contengan la pregunta o el nombre del caso.
+4. Sin videos nuevos no hay datos nuevos que comparar: la prioridad es volver a publicar con constancia.
+
+**Cambios aplicados:** INSTRUCCIONES.md → sección "Ajustes de la revisión del 06-12-2026" (meta de retención por duración, estructura gancho→recompensas→revelación, pregunta abierta en 2 s, títulos buscables, constancia). Motor 3D y voz sin cambios (no hubo datos que justificaran tocarlos).
+**Próximos temas (sin cambios):** 1) Diátlov PARTE 3; 2) ¿Qué pasaría si el Sol se apagara por 1 minuto?; 3) ¿Qué pasaría si cayeras por un túnel que atraviesa la Tierra?; 4) ¿Qué pasaría si la Tierra tuviera anillos como Saturno?
+**Pendiente:** repetir la lectura por video cuando se renueve la cuota de Windsor (medianoche, hora del Pacífico).
