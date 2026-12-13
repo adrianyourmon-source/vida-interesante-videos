@@ -53,3 +53,40 @@
 **Cambios aplicados:** INSTRUCCIONES.md → sección "Ajustes de la revisión del 06-12-2026" (meta de retención por duración, estructura gancho→recompensas→revelación, pregunta abierta en 2 s, títulos buscables, constancia). Motor 3D y voz sin cambios (no hubo datos que justificaran tocarlos).
 **Próximos temas (sin cambios):** 1) Diátlov PARTE 3; 2) ¿Qué pasaría si el Sol se apagara por 1 minuto?; 3) ¿Qué pasaría si cayeras por un túnel que atraviesa la Tierra?; 4) ¿Qué pasaría si la Tierra tuviera anillos como Saturno?
 **Pendiente:** repetir la lectura por video cuando se renueve la cuota de Windsor (medianoche, hora del Pacífico).
+
+## 2026-12-13 — Revisión semanal (automática)
+**YouTube (Windsor, últimos 30 días, datos hasta el 11-12):** 22 Shorts, ~17.600 vistas (semana pasada ~12.400), 47 suscriptores ganados atribuidos a videos. Esta semana sí hubo datos por video. Duración estimada = duración media ÷ % visto.
+| Video nuevo (desde 30-11) | Subido | Duración aprox. | Vistas | % visto | Likes | Com. | Subs |
+|---|---|---|---|---|---|---|---|
+| 3 cosas de Perú que parecen FALSAS | 10-12 | ~30 s | 1.655 | 73 % | 17 | 1 | +1 |
+| Amazonia peruana te va a sorprender | 30-11 | ~45 s | 1.490 | 83 % | 15 | 1 | 0 |
+| HOYO EN LA TIERRA? | 04-12 | ~1:50 | 1.271 | 43 % | 20 | 0 | +4 |
+| ¿Qué pasaría si el Sol se apagara AHORA? | 08-12 | ~34 s | 1.269 | 76 % | 23 | 0 | +5 |
+| ¿Qué pasaría si dejaras de tomar agua? | 04-12 | ~1:49 | 1.228 | 37 % | 16 | 1 | +3 |
+| Sueño (título solo con hashtags) | 04-12 | ~2:01 | 1.208 | 42 % | 10 | 2 | +1 (3 compartidos) |
+| ¿Qué pasaría si salieras al espacio SIN TRAJE? | 05-12 | ~1:44 | 1.208 | 44 % | 19 | 0 | +7 |
+| El hijo del capo PARTE 1 (solo 1 día de datos) | 11-12 | ~1:55 | 928 | 57 % | 13 | 0 | +4 |
+| Hoyo negro / Todos saltaran (×2) / ladrón / pájaro / trading | varios | — | 2-7 c/u | — | — | — | — |
+- Los videos viejos (Tierra, Luna, Diátlov) siguen igual que en la revisión del 29-11.
+- Tráfico: feed de Shorts 17.049 (97 %), búsqueda 402 (2,3 %, subiendo), canal 75.
+- Países: Perú 4.702, México 3.895, Argentina 1.614, Colombia 1.093, Chile 841, España 839, Ecuador 687, Venezuela 457, Bolivia 426, EE. UU. 425.
+- TikTok (Windsor): 0 videos en 30 días otra vez (o no se sube a TikTok o la cuenta conectada no es la correcta).
+- Comentarios: casi todos son de la propia cuenta ("Comenten para más contenido 🔥"). De público: "7 por día más o menos" (agua), "de hecho era un experimento de una universidad" y "a veces duermo 3 o 4 horas" (sueño), "me proyecto" (Perú). Diátlov: piel naranja/ojos/lengua → Parte 3 sigue pendiente.
+- Ojo: la mayoría de estos videos no están en este repo (los hace la otra tarea "shorts-auto" o se suben a mano).
+
+**Investigación (fuentes):** vidIQ "How Does the YouTube Shorts Algorithm Work in 2026?" (cada Short va a un público semilla; si lo deslizan o lo ven poco, deja de empujarlo; el análisis de Nate Black sobre 35 mil millones de vistas encontró que los de ~13 s y ~60 s rinden mejor; desde marzo 2025 cada repetición cuenta como vista, por eso los loops suman); estudio de Adobe Express (507 creadores, vía ContentGrip: los <30 s son los preferidos para vistas y compartidos; para suscriptores empatan <30 s y 30-60 s; mejor hora 6-8 p. m., viernes y sábado); go-viral.app "Duración de videos en TikTok 2026" (en TikTok la tasa de finalización media debe pasar el 50 % para que se amplíe la difusión; si ronda el 35 % el problema es el gancho; storytelling 60-90 s); ContentStudio "Shorts analytics" (comparar cada Short con otros de duración y tema parecidos del propio canal, no con una cifra universal).
+
+**Conclusiones:**
+1. **El patrón es claro: ~1.200 vistas de prueba el día 1 y solo sigue el que retiene.** Los que pasaron del ~73 % visto (Perú, Amazonia, Diátlov 1) siguieron sumando el día 2; los de ~2:00 de esta semana (37-44 %) se murieron. Nuestros 2:00 empeoraron respecto a noviembre (56 % → ~40 %).
+2. **Los cortos (30-45 s) retienen 73-83 % y traen más vistas;** los de 2:00 traen algo más de suscriptores por video (+3 a +7), pero el Sol en 34 s trajo +5. Por cada 1.000 vistas, los suscriptores son parecidos en ambos formatos: lo corto no pierde suscriptores y gana distribución.
+3. **Lo local funciona:** los dos videos con más vistas del mes son de Perú. Perú + México = 49 % del público.
+4. **Los duplicados y los títulos sin tema no se distribuyen** (saltar ×2, hoyo negro, trading, pájaro: <10 vistas).
+5. "¿Qué pasaría si...?" de espacio sigue siendo el que más suscriptores trae (sin traje +7, Sol +5).
+
+**Cambios aplicados:**
+- `3d/engine3d.py`: pausas entre escenas más cortas (LEAD/TAIL de 0.2/0.45 s a 0.15/0.28 s). En un video de 18 escenas son ~6-8 s menos de silencio, y el ritmo es más rápido sin tocar la voz. Probado con la vista previa de Diátlov P2: todo bien.
+- INSTRUCCIONES.md: sección "Ajustes de la revisión del 13-12-2026" (meta ≥70 % visto, regla del día 2, temas locales de Perú/México, lista de temas ya subidos para no duplicar, títulos siempre con tema, cuidado con crimen real, cierre con pregunta fácil). Se quitaron de "siguientes" el Sol y el túnel (ya hechos).
+- Voz: sin cambios. Se envió una muestra de em_alex a velocidad 1.05 (actual) frente a 1.15 para que Jhosimar decida.
+
+**Propuestas pendientes de decisión del usuario:** (a) pasar el formato principal a 45-60 s (o alternar: 2 cortos por cada largo) dados los datos de retención; (b) voz em_alex a velocidad 1.15.
+**Próximos temas:** 1) Diátlov PARTE 3 (piel naranja, ojos y lengua, radiación, explicación de 2021); 2) 3 cosas de México que parecen FALSAS; 3) ¿Qué pasaría si la Tierra tuviera anillos como Saturno?; 4) ¿Qué pasaría si el volcán Misti hiciera erupción? (o Popocatépetl); 5) El hijo del capo PARTE 2 si la Parte 1 pasa del 55 % con más días de datos.

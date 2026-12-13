@@ -13,7 +13,7 @@ import engine as E                      # textos, subtítulos, emojis, música (
 from gl3d import GL, W, H, T, S, RX, RY, RZ
 import props3d as P
 
-FPS = 30; LEAD, TAIL = 0.2, 0.45
+FPS = 30; LEAD, TAIL = 0.15, 0.28   # pausas cortas entre escenas (antes 0.2, 0.45: ~12 s de silencio en un video de 2:00)
 KOKORO_DIR = os.path.expanduser("~/.cache/kokoro")
 KOKORO_URLS = ["https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx",
                "https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin"]
